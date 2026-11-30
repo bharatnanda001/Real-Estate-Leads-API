@@ -220,8 +220,8 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
 - **Acceptance Criteria:**
   - Public GitHub repository accessible, no secrets in history.
   - Live Vercel URL responds properly to `POST`, `GET` (list), `GET` (by id), `PATCH`, and `401` auth checks.
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** Secret scan passed (`only .env.example tracked`). Live GitHub/Vercel/Supabase deployment blocked pending external credentials and repository remote.
+- **Current Status:** `BLOCKED`
 
 ---
 
