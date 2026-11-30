@@ -174,7 +174,7 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
 - **Task ID:** `T5` (`T5.1`, `T5.2`, `T5.3`, `T5.4`)
 - **Description:** Implement thin Next.js App Router handlers one at a time in order: `POST /api/leads`, `GET /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id`.
 - **Dependencies:** `T4`
-- **Files Affected:** `src/app/api/leads/route.ts`, `src/app/api/leads/[id]/route.ts`, `tests/integration/leads.*.test.ts`
+- **Files Affected:** `src/app/api/leads/route.ts`, `src/app/api/leads/[id]/route.ts`, `tests/integration/leads.post.test.ts`, `tests/integration/leads.get.test.ts`, `tests/integration/leads.get-by-id.test.ts`, `tests/integration/leads.patch.test.ts`
 - **Acceptance Criteria:**
   - Each route handler delegates auth, validation, business logic, and error mapping cleanly (no DB queries in route handlers).
   - `POST /api/leads` returns `201` on creation, `400` on invalid input, `401` on auth failure, `409` on duplicate.
@@ -182,8 +182,8 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
   - `GET /api/leads/:id` returns `200`, `400` (invalid UUID), or `404` (not found).
   - `PATCH /api/leads/:id` returns `200`, `400`, `404`, or `422` (invalid transition / terminal status).
   - Each endpoint is verified before moving to the next.
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** `npm test` (9 files, 47 tests passed), `npm run typecheck` (passed), `npm run lint` (passed), `npm run build` (passed).
+- **Current Status:** `VERIFIED`
 
 ---
 
