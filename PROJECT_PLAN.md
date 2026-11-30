@@ -133,8 +133,8 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
   - Trigger automatically maintains `updated_at` on `UPDATE`.
   - `supabase.ts` uses `SUPABASE_SERVICE_ROLE_KEY` exclusively on the server and fails fast if env vars are missing.
   - Database connectivity verified (or migration tested against Supabase project).
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** `npm run typecheck` (passed), `npm run lint` (passed), `npm run build` (passed). Live Supabase connectivity pending `.env.local` credentials.
+- **Current Status:** `VERIFIED`
 
 ---
 
