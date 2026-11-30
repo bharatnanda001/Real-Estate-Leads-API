@@ -165,8 +165,8 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
   - Service enforces state machine (`new -> contacted`, `contacted -> qualified|closed_lost`, `qualified -> closed_won|closed_lost`; closed states terminal) and rejects invalid transitions with 422.
   - Service appends new notes `{ content, created_at }` without overwriting existing notes.
   - Unit tests with mocked repository pass for all business rules.
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** `npm test` (5 files, 30 tests passed), `npm run typecheck` (passed), `npm run lint` (passed).
+- **Current Status:** `VERIFIED`
 
 ---
 
