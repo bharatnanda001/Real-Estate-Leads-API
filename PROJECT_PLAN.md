@@ -142,15 +142,15 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
 - **Task ID:** `T3` (`T3.1`, `T3.2`, `T3.3`, `T3.4`)
 - **Description:** Implement API key authentication, Zod validation schemas, structured error hierarchy, consistent JSON response helpers, and Canadian phone/email normalization utilities.
 - **Dependencies:** `T2`
-- **Files Affected:** `src/lib/auth/api-key.ts`, `src/lib/validation/lead-schema.ts`, `src/lib/utils/phone.ts`, `src/lib/utils/errors.ts`, `src/lib/utils/response.ts`, `tests/unit/*.test.ts`
+- **Files Affected:** `src/lib/auth/api-key.ts`, `src/lib/validation/lead-schema.ts`, `src/lib/utils/phone.ts`, `src/lib/utils/errors.ts`, `src/lib/utils/response.ts`, `tests/unit/api-key.test.ts`, `tests/unit/phone.test.ts`, `tests/unit/lead-schema.test.ts`, `tests/unit/response.test.ts`
 - **Acceptance Criteria:**
   - `api-key.ts` validates `x-api-key` safely using constant-time comparison and throws/returns 401 without leaking expected key.
   - `phone.ts` normalizes all valid Canadian formats (`+1 416 555 0123`, `(416) 555-0123`, `416-555-0123`, `4165550123`, `+14165550123`) to `+1XXXXXXXXXX` and rejects invalid/non-Canadian numbers.
   - `lead-schema.ts` rejects mass-assignment fields (`id`, `status`, `created_at`, `updated_at`) on `POST`, validates email, source, non-negative budget, pagination bounds (`page >= 1`, `1 <= limit <= 100`), UUID format, and `PATCH` payload.
   - `errors.ts` and `response.ts` produce consistent `{ success: true, data }` and `{ success: false, error: { code, message } }` payloads.
   - Unit tests pass for all shared utilities.
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** `npm test` (4 files, 18 tests passed), `npm run typecheck` (passed), `npm run lint` (passed).
+- **Current Status:** `VERIFIED`
 
 ---
 
