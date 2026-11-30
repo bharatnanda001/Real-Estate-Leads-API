@@ -113,10 +113,34 @@ describe("POST /api/leads", () => {
     expect((await POST(massAssignReq)).status).toBe(400);
   });
 
+  it("returns 400 for missing name, missing phone, invalid Canadian phone, invalid email, invalid source, or negative budget", async () => {
+    const invalidPayloads = [
+      { phone: "416-555-0123", source: "website" }, // missing name
+      { name: "Jane Doe", source: "website" }, // missing phone
+      { name: "Jane Doe", phone: "212-555-0123", source: "website" }, // non-Canadian phone
+      { name: "Jane Doe", phone: "416-555-0123", email: "not-an-email", source: "website" },
+      { name: "Jane Doe", phone: "416-555-0123", source: "tiktok" },
+      { name: "Jane Doe", phone: "416-555-0123", source: "website", budget: -500 },
+    ];
+
+    for (const payload of invalidPayloads) {
+      const req = new Request("http://localhost/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": "test-api-key" },
+        body: JSON.stringify(payload),
+      });
+      const res = await POST(req);
+      expect(res.status).toBe(400);
+      const json = await res.json();
+      expect(json.success).toBe(false);
+      expect(json.error.code).toBe("VALIDATION_ERROR");
+    }
+  });
+
   it("returns 409 when duplicate phone or email is detected", async () => {
     mockFindDuplicate.mockResolvedValue(makeLead());
 
-    const req = new Request("http://localhost/api/leads", {
+    const phoneDupReq = new Request("http://localhost/api/leads", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": "test-api-key" },
       body: JSON.stringify({
@@ -126,10 +150,30 @@ describe("POST /api/leads", () => {
       }),
     });
 
-    const res = await POST(req);
-    expect(res.status).toBe(409);
-    const json = await res.json();
-    expect(json.success).toBe(false);
-    expect(json.error.code).toBe("DUPLICATE_LEAD");
+    const phoneRes = await POST(phoneDupReq);
+    expect(phoneRes.status).toBe(409);
+    const phoneJson = await phoneRes.json();
+    expect(phoneJson.success).toBe(false);
+    expect(phoneJson.error.code).toBe("DUPLICATE_LEAD");
+
+    mockFindDuplicate.mockResolvedValue(
+      makeLead({ normalized_phone: "+16045550199", normalized_email: "jane@example.com" }),
+    );
+    const emailDupReq = new Request("http://localhost/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": "test-api-key" },
+      body: JSON.stringify({
+        name: "Jane Doe",
+        phone: "416-555-0123",
+        email: "JANE@example.com",
+        source: "facebook",
+      }),
+    });
+
+    const emailRes = await POST(emailDupReq);
+    expect(emailRes.status).toBe(409);
+    const emailJson = await emailRes.json();
+    expect(emailJson.error.code).toBe("DUPLICATE_LEAD");
+    expect(emailJson.error.details.matchedOn).toEqual(["email"]);
   });
 });

@@ -108,6 +108,31 @@ describe("GET /api/leads", () => {
     });
   });
 
+  it("supports status filter, source filter, and empty results", async () => {
+    const statusReq = new Request("http://localhost/api/leads?status=contacted", {
+      headers: { "x-api-key": "test-api-key" },
+    });
+    const statusRes = await GET(statusReq);
+    expect(statusRes.status).toBe(200);
+    expect(mockList).toHaveBeenLastCalledWith({ status: "contacted", page: 1, limit: 20 });
+
+    const sourceReq = new Request("http://localhost/api/leads?source=referral", {
+      headers: { "x-api-key": "test-api-key" },
+    });
+    const sourceRes = await GET(sourceReq);
+    expect(sourceRes.status).toBe(200);
+    expect(mockList).toHaveBeenLastCalledWith({ source: "referral", page: 1, limit: 20 });
+
+    const emptyJson = await sourceRes.json();
+    expect(emptyJson.data).toEqual([]);
+    expect(emptyJson.meta.pagination).toEqual({
+      page: 1,
+      limit: 20,
+      total: 0,
+      totalPages: 0,
+    });
+  });
+
   it("rejects invalid page and limit values with 400", async () => {
     const invalidUrls = [
       "http://localhost/api/leads?page=0",
