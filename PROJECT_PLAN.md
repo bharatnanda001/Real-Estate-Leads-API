@@ -207,8 +207,8 @@ Statuses: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `VERIFIED`
 - **Files Affected:** `README.md`
 - **Acceptance Criteria:**
   - Every required section in Phase 7 is present, accurate, and matches implemented behavior.
-- **Test Results:** Pending
-- **Current Status:** `NOT_STARTED`
+- **Test Results:** Verified all documented endpoints, schemas, error codes, and commands against codebase.
+- **Current Status:** `VERIFIED`
 
 ---
 
